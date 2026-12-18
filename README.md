@@ -25,6 +25,13 @@ Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
 
 | Project | What it does | Stack |
 | --- | --- | --- |
+| [Sunset View Venue & Conference](https://sunset-view-rebuild.vercel.app) | Full rebuild of the Tzaneen venue site: seven pages, countdown, FAQ, photo grid and WhatsApp enquiries ([live](https://sunset-view-rebuild.vercel.app)) | Astro, TypeScript, CSS |
+| [EduManage — School Management SaaS](https://school-management-demo.vercel.app) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals; classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
+| Smart ID Verification API *(private)* | SA ID checksum and demographic validation, selfie-to-ID facial matching, JWT admin routes, Swagger docs and Docker | Python, FastAPI, PostgreSQL, OpenCV, Docker |
+| POPIA Compliance SaaS *(private)* | Compliance workspace: TOTP two-factor login, RBAC, scored POPIA checklist, versioned documents, incident logging and PDF reports | Next.js, Supabase, TypeScript, Tailwind CSS, Playwright |
+| WebVulnScanner *(private)* | Modular web security scanner: 11 modules and 250+ vectors for XSS, SQLi, headers, TLS, CSRF and traversal, with JSON/TXT/HTML reports | Python, Requests, BeautifulSoup, Selenium |
+| Stokvel Surge *(private)* | Digital stokvel platform: savings circles, contributions, loans, payments and gamification, with a POPIA endpoint and pytest suite | React, FastAPI, PostgreSQL, MongoDB |
+| Penetrator *(private)* | Penetration-testing platform: API gateway, intelligence, scanner and reporting services behind a React console, with Docker Compose and CI | Python, FastAPI, React, PostgreSQL, Redis, Docker |
 | [Secure Web-Based Voting App](https://github.com/georgem66/Secure-Web-Based-Voting-App) | Encrypted ballots (AES-256-GCM), hash-chained audit ledger, TOTP two-factor login and an admin dashboard | Express, PostgreSQL, React, MUI, Docker |
 | [Threat Intelligence Visualizer](https://github.com/georgem66/Threat-Intelligence-Visualizer) | Dashboard for exploring threat records: charts, Leaflet map, filters and time-series analytics | Express, TypeScript, PostgreSQL, React, Chart.js |
 | [Network Incident Response Drill](https://github.com/georgem66/Network-Incident-Response-Drill) | Training platform where students work through incident scenarios step by step and compete on a leaderboard | Express, PostgreSQL, MongoDB, React, Socket.IO |

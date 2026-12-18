@@ -406,12 +406,92 @@
         <header class="section-head" data-reveal>
           <p class="kicker"><span class="mono">03</span> More work</p>
           <h2 id="projects-title" class="display">Things I've built, <em>tested and shipped</em>.</h2>
-          <p class="section-note">Security tooling, dashboards, an event site and apps — each with a public repository, CI on push and a README that says what works.</p>
+          <p class="section-note">Client sites, SaaS platforms, security tooling and apps — public repositories where they can be shared, and private builds described here.</p>
         </header>
 
         <ol class="project-list">
           <li class="project" data-reveal>
             <span class="project-index mono">01</span>
+            <div class="project-main">
+              <h3><a class="project-link" href="https://sunset-view-rebuild.vercel.app" target="_blank" rel="noopener noreferrer">Sunset View Venue &amp; Conference</a> <span class="project-live"><a href="https://sunset-view-rebuild.vercel.app" target="_blank" rel="noopener noreferrer">live ↗</a></span></h3>
+              <p>A full rebuild and improvement of the Sunset View Venue &amp; Conference website in Tzaneen: seven pages covering weddings, conferences, dining, accommodation and the Tuffy 2027 event, with a live countdown, FAQ, photo grid and WhatsApp-first enquiries.</p>
+              <p class="project-stack mono">Astro 7 · TypeScript · CSS</p>
+            </div>
+            <a class="project-go" href="https://sunset-view-rebuild.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Sunset View Venue &amp; Conference live site">↗</a>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">02</span>
+            <div class="project-main">
+              <h3><a class="project-link" href="https://school-management-demo.vercel.app" target="_blank" rel="noopener noreferrer">EduManage — School Management SaaS</a> <span class="project-live"><a href="https://school-management-demo.vercel.app" target="_blank" rel="noopener noreferrer">live demo ↗</a></span></h3>
+              <p>A multi-tenant school management platform with super-admin, admin, teacher, student and parent portals: student records, classes and timetables, assignments and grading, messaging, fees and reporting on top of Supabase and SQL migrations.</p>
+              <p class="project-stack mono">Next.js · TypeScript · Supabase · Tailwind CSS</p>
+            </div>
+            <a class="project-go" href="https://school-management-demo.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="EduManage live demo">↗</a>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">03</span>
+            <div class="project-main">
+              <h3>Smart ID Verification API <span class="project-private">private</span></h3>
+              <p>A FastAPI service that validates South African ID numbers — checksum and demographics — and matches a selfie against the ID photo with OpenCV and face_recognition. JWT-protected admin routes, an admin dashboard, Swagger docs and Docker Compose.</p>
+              <p class="project-stack mono">Python · FastAPI · PostgreSQL · OpenCV · Docker</p>
+            </div>
+            <span class="project-lock" role="img" aria-label="Private repository" title="Private repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">04</span>
+            <div class="project-main">
+              <h3>POPIA Compliance SaaS <span class="project-private">private</span></h3>
+              <p>A compliance workspace for South African SMEs: TOTP two-factor login, role-based access, a scored POPIA checklist across all eight conditions, versioned documents, incident logging and PDF/Excel status reports.</p>
+              <p class="project-stack mono">Next.js · Supabase · TypeScript · Tailwind CSS · Playwright</p>
+            </div>
+            <span class="project-lock" role="img" aria-label="Private repository" title="Private repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">05</span>
+            <div class="project-main">
+              <h3>WebVulnScanner <span class="project-private">private</span></h3>
+              <p>A modular Python web-security scanner: 11 scanner modules and 250+ attack vectors covering XSS, SQL injection, security headers, TLS, CSRF, traversal, command injection, sensitive data and business logic — with JSON, TXT and HTML reports.</p>
+              <p class="project-stack mono">Python · Requests · BeautifulSoup · Selenium</p>
+            </div>
+            <span class="project-lock" role="img" aria-label="Private repository" title="Private repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">06</span>
+            <div class="project-main">
+              <h3>Stokvel Surge <span class="project-private">private</span></h3>
+              <p>A digital stokvel platform for South Africa: savings circles, contributions, loans, payments and gamification, backed by a FastAPI service with PostgreSQL, MongoDB, JWT/OTP auth, a POPIA endpoint and a pytest suite.</p>
+              <p class="project-stack mono">React · FastAPI · PostgreSQL · MongoDB · Tailwind CSS</p>
+            </div>
+            <span class="project-lock" role="img" aria-label="Private repository" title="Private repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">07</span>
+            <div class="project-main">
+              <h3>Penetrator <span class="project-private">private</span></h3>
+              <p>A penetration-testing platform prototype: an API gateway, intelligence, scanner and reporting services behind a React console, with Docker Compose and a CI/CD workflow for orchestrating assessments and evidence-backed reports.</p>
+              <p class="project-stack mono">Python · FastAPI · React · PostgreSQL · Redis · Docker</p>
+            </div>
+            <span class="project-lock" role="img" aria-label="Private repository" title="Private repository">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            </span>
+          </li>
+
+          <li class="project" data-reveal>
+            <span class="project-index mono">08</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/Secure-Web-Based-Voting-App" target="_blank" rel="noopener noreferrer">Secure Web-Based Voting App</a></h3>
               <p>A portfolio-grade e-voting app: AES-256-GCM encrypted ballots, a SHA-256 hash-chained audit ledger, optional TOTP two-factor login, encrypted receipts and an admin dashboard.</p>
@@ -421,7 +501,7 @@
           </li>
 
           <li class="project" data-reveal>
-            <span class="project-index mono">02</span>
+            <span class="project-index mono">09</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/Threat-Intelligence-Visualizer" target="_blank" rel="noopener noreferrer">Threat Intelligence Visualizer</a></h3>
               <p>A threat-intelligence dashboard for storing, exploring and visualising threat records — overview metrics, charts, a Leaflet map, search, filters, pagination and time-series analytics.</p>
@@ -431,7 +511,7 @@
           </li>
 
           <li class="project" data-reveal>
-            <span class="project-index mono">03</span>
+            <span class="project-index mono">10</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/Network-Incident-Response-Drill" target="_blank" rel="noopener noreferrer">Network Incident Response Drill</a></h3>
               <p>An evidence-driven, server-graded incident response training range: SQL injection, phishing, SSH brute force, AI prompt injection and AI agent accidents — with an Evidence Locker, debrief, explanations and a live leaderboard. Free guest demo, no personal data.</p>
@@ -441,7 +521,7 @@
           </li>
 
           <li class="project" data-reveal>
-            <span class="project-index mono">04</span>
+            <span class="project-index mono">11</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/IoT-Deployment-Management-System" target="_blank" rel="noopener noreferrer">IoT Deployment Management System</a></h3>
               <p>An IoT security platform prototype: register devices, track telemetry and manage security alerts across a fleet, with a NestJS API, a React dashboard, a Python device agent and a tested register → login → profile flow.</p>
@@ -451,7 +531,7 @@
           </li>
 
           <li class="project" data-reveal>
-            <span class="project-index mono">05</span>
+            <span class="project-index mono">12</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/Habit-Tracker" target="_blank" rel="noopener noreferrer">Habit Tracker</a></h3>
               <p>A Flutter habit app with streaks, points, daily check-ins, a quote-and-confetti celebration, a demo premium plan, and email and Google sign-in backed by Cloud Firestore.</p>
@@ -461,7 +541,7 @@
           </li>
 
           <li class="project" data-reveal>
-            <span class="project-index mono">06</span>
+            <span class="project-index mono">13</span>
             <div class="project-main">
               <h3><a class="project-link" href="https://github.com/georgem66/dreameamcfr" target="_blank" rel="noopener noreferrer">TUT Colour Fun Run 2026</a> <span class="project-live"><a href="https://dreameamcfr.vercel.app" target="_blank" rel="noopener noreferrer">live ↗</a></span></h3>
               <p>Event website for the TUT Colour Fun Run 2026 (5 km, 21 October 2026): a live countdown to the 14:00 start, blog with an embedded playlist flipbook, HLS podcast player, entry fees and registration.</p>

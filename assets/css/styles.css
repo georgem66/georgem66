@@ -1479,6 +1479,36 @@ ul, ol {
   color: var(--lime-ink);
 }
 
+.project-private {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.project-lock {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px dashed var(--line-strong);
+  color: var(--muted);
+}
+
+.project-lock svg {
+  width: 16px;
+  height: 16px;
+}
+
 .project-main p {
   max-width: 74ch;
   color: var(--ink-soft);
@@ -2060,6 +2090,10 @@ ul, ol {
   }
 
   .project-go {
+    display: none;
+  }
+
+  .project-lock {
     display: none;
   }
 
