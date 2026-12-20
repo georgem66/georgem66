@@ -1,32 +1,96 @@
 # Hi, I'm Andile Mushwana 👋
 
-Full-stack developer building security-focused web apps, IoT tooling and mobile apps.
-I like projects that are small enough to understand end to end and complete enough to run.
+I am a full-stack developer. My work covers security-focused web apps, IoT tools and mobile apps. Right now I test harness engineering, self-hosted LLM setups and inference engineering. I like projects that are small enough to understand end to end and complete enough to run.
 
 **Portfolio:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
+
+## Harness engineering
+
+[Xavani Agent](https://github.com/enternovate/xavani-agent) is the agent harness I build at Enternovate. The gateway runs locally, sends no telemetry and lists 189 skills. Each turn, the harness decides what the model sees. The model receives a system prompt, tool schemas, context window, memory and skills. I test each part with a small benchmark. Every experiment starts from a repeatable baseline.
+
+I ported hashline from omp. It anchors each edit to a line number and a 4-character tag from the file snapshot. A stale tag fails the edit.
+
+I wrote a 20-task benchmark that sends each task through the real edit tool. The tool runs 3 modes: hashline, patch and replace. With fake payloads, all 3 modes pass 20 of 20 tasks. The baseline tests the tool path, not model skill.
+
+Tool schemas cost tokens on every turn. My baseline check on 2026-08-10 estimated 11,354 tokens for 25 tool schemas. The system prompt added 1,766 tokens. Startup took 1.40 seconds.
+
+`scripts/tool_payload_report.py` shows the cost for each tool and toolset. Optional tools stay deferred. The model loads one with `tool_search`, `tool_describe` and `tool_call`.
+
+Context loss needs a test that does not call a model. The compaction eval seeds 25 facts and calls the real `ContextCompressor.compress()` path. A faithful summarizer keeps 23 of 25 facts (92.0 percent). The degraded control keeps 5 facts. That falls below the 80 percent pass line.
+
+For memory recall, I seed 20 facts into SQLite. The benchmark runs 42 queries. Exact and partial terms reach 20 of 20 facts. Unrelated terms return 0 hits. A faux provider also lets agent loop tests run without API keys.
+
+Limits matter as much as speed. The repo guide in `AGENTS.md` sets pre-generation rules. CI adds an append-only manifest guard, a lockfile guard and an edit-format benchmark gate. A deterministic voice filter checks prose for chat wrappers, dashes, curly quotes and AI words. It repairs safe findings and leaves code spans and URLs alone. My Hermes `SOUL.md` sets ASD-STE100 rules for every reply and note.
+
+| Experiment | What it measures | Baseline result |
+| --- | --- | --- |
+| Hashline edit benchmark | Edit pass rate through the real tool in 3 modes | 20 of 20 tasks pass in each mode with fake payloads |
+| Tool payload check | Schema tokens per tool and toolset | 11,354 tokens for 25 tools. 1,766 tokens for the system prompt |
+| Compaction eval | Seeded facts kept by the real compressor | Faithful 23 of 25 (92.0 percent). Degraded 5 of 25 (20.0 percent) |
+| Memory recall | Precision@k and recall@k on seeded SQLite facts | 20 of 20 exact hits. 20 of 20 partial hits. 0 unrelated hits |
+
+## My LLM setup
+
+My Hermes config lists 19 providers and 2 custom providers. They cover local servers on my Mac, remote GPUs and hosted endpoints. A single switch moves a session to another provider. Auxiliary slots let me route compression and vision to a separate model. I keep dated backups of `~/.hermes/config.yaml` before each edit.
+
+| Where | Runner | Model | Context |
+| --- | --- | --- | --- |
+| Mac | llama.cpp on port 8080 | Bonsai-2-27B (PQ2_0 packing) | 65,536 |
+| Mac | llama.cpp on port 8085 | Huihui-Qwen3.8-27B abliterated (IQ3_XXS GGUF with MTP) | 65,536 |
+| Mac | LM Studio on port 1234 | Qwen3.5-9B | 262,144 |
+| Vast.ai, GPUs 0+1 | llama.cpp on port 18000 | Qwen3.8-27B UD-Q6_K_XL | 262,144 |
+| Vast.ai, GPUs 2+3 | llama.cpp on port 18001 | Qwen3.8-27B compression copy | 262,144 |
+| GB10 (test) | vLLM on port 18000 | Qwen3.8-27B BF16 | 262,144 |
+| Modal | Serverless endpoint | Kimi-K3 | not listed |
+| Hugging Face | Inference Endpoint | DeepSeek-V4-Flash | 393,216 |
+| Hugging Face | Inference Endpoint | Qwen3.8-27B | not listed |
+| Hugging Face | Inference Endpoint | Qwen3.8-Flash-Next | 262,144 |
+| Hetzner | Inference API | Qwen3.8-27B | not listed |
+
+Local endpoints use loopback addresses. A LaunchAgent starts Bonsai-2-27B on port 8080. Its context is 65,536 tokens. It runs llama.cpp with 1 slot and `mlock` to pin the weights in RAM. The config also lists the abliterated Qwen3.8-27B GGUF on port 8085. LM Studio adds a Qwen3.5-9B entry on port 1234 with a 262,144-token context.
+
+An autossh LaunchAgent forwards ports 18000 and 18001 to the Vast host. Keepalives help autossh restart the tunnel after a drop. Both Vast model ports stay off the public internet.
+
+## Inference engineering
+
+The Vast.ai host has 4 RTX 3090 cards. Each card holds 24 GB. Each NUMA node holds 2 cards without NVLink. I split the host into 2 independent llama.cpp servers instead of 1 wide server.
+
+GPUs 0 and 1 serve chat on port 18000. A second copy for compression runs on GPUs 2 and 3 at port 18001. Both servers hold 262,144 tokens of context. They load Qwen3.8-27B in the UD-Q6_K_XL quant. The main server also uses a Q8_0 KV cache and 1 parallel slot.
+
+Speed is not the only target. The main server shows a stable throughput of about 30 tokens per second. My goal is at least 50 tokens per second if achievable. Long agent jobs need reliability more than peak speed.
+
+On a GB10 machine, I tested vLLM with the full BF16 Qwen3.8-27B model. The first start failed with a CUDA out-of-memory error. After I stopped the old engine processes, 103.11 GiB of 121.63 GiB was free.
+
+A baseline run with MTP off took 132.54 seconds for 256 tokens. That is 1.93 tokens per second. With MTP and 1 speculative token, the same run took 35.91 seconds and reached 7.13 tokens per second. Throughput rose 3.7 times. The vLLM log showed mean acceptance lengths of 1.6 to 2.0. Its best prefix cache hit rate was 53.7 percent.
+
+Bonsai-2-27B shows the cost of long context on a local server. My Bonsai log shows one request that ended at 57,893 tokens of context. Prompt processing took about 2,050 seconds for 801 new tokens. Generation of 720 tokens took 792 seconds, an average of 0.91 tokens per second.
+
+Long context is the expensive part. Both local llama.cpp servers cap at 65,536 tokens. The 262,144-token work stays on the remote pair.
+
+Long agent jobs fill the context window with history. Hermes compresses at 75 percent of the window, about 196,608 tokens on a 262,144-token model. The policy keeps the first 3 and last 30 messages and targets 20 percent of the window. If the summary fails, the turn aborts instead of dropping history. Micro-compaction stays off. On the Vast host, a dedicated server on port 18001 handles compression work.
 
 ## Pinned work
 
 | Project | What it does | My part |
 | --- | --- | --- |
-| [Cyberserious](https://github.com/MattLazarus007/Cyberserious) | POPIA Section 22 breach notification and case management: organisation and regulator apps, signed intake, hash-chained audit log, mTLS, Keycloak OIDC + TOTP, Wazuh and osquery. 202 tests and 12 end-to-end browser flows. | Security stack, code audit and the acceptance sweep — one of five maintainers (Group 1, Eduvos ITNPA3). |
-| [OMERA — VILATECH AI](https://github.com/Vilakazi-Technologies/OMERA) ([live](https://vilatech-ai.vercel.app)) | South African business adviser chat plus form filling that produces a completed PDF. Next.js, Supabase, Clerk, Xavani. | Security headers and route, rate and input limits; security policy, threat model and incident runbook; Next.js security upgrade; Xavani routing and privacy merges. |
+| [Cyberserious](https://github.com/MattLazarus007/Cyberserious) | POPIA Section 22 breach notification and case management: organisation and regulator apps, signed intake, hash-chained audit log, mTLS, Keycloak OIDC + TOTP, Wazuh and osquery. 202 tests and 12 end-to-end browser flows. | Security stack, code audit and the acceptance sweep. One of five maintainers (Group 1, Eduvos ITNPA3). |
+| [OMERA (VILATECH AI)](https://github.com/Vilakazi-Technologies/OMERA) ([live](https://vilatech-ai.vercel.app)) | South African business adviser chat plus form filling that produces a completed PDF. Next.js, Supabase, Clerk, Xavani. | Security headers and route, rate and input limits. Security policy, threat model and incident runbook. Next.js security upgrade. Xavani routing and privacy merges. |
 
 ## Game credit
 
-**RAPSTAR — Rapper Simulator** by Zonya Games (2022) — UI/UX design contributor; my name appears in the in-game credits. Listed on [Uptodown](https://rapstar-rapper-simulator.en.uptodown.com/android) for Android (48.6k downloads).
+I was a UI/UX design contributor for RAPSTAR: Rapper Simulator by Zonya Games (2022). The credits list my name. The game is listed on [Uptodown](https://rapstar-rapper-simulator.en.uptodown.com/android) for Android (48.6k downloads).
 
 ## Education
 
-**Bachelor of Science in Information Technology** — specialising in **Security and Network Engineering**
-Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
+Bachelor of Science in Information Technology, specialisation in Security and Network Engineering.
+Eduvos, 2024 to 2026, NQF Level 7 (SAQA ID 120690).
 
 ## Featured projects
 
 | Project | What it does | Stack |
 | --- | --- | --- |
 | [Sunset View Venue & Conference](https://sunset-view-rebuild.vercel.app) | Full rebuild of the Tzaneen venue site: seven pages, countdown, FAQ, photo grid and WhatsApp enquiries ([live](https://sunset-view-rebuild.vercel.app)) | Astro, TypeScript, CSS |
-| [EduManage — School Management SaaS](https://school-management-demo.vercel.app) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals; classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
+| [EduManage (School Management SaaS)](https://school-management-demo.vercel.app) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals. Classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
 | Smart ID Verification API *(private)* | SA ID checksum and demographic validation, selfie-to-ID facial matching, JWT admin routes, Swagger docs and Docker | Python, FastAPI, PostgreSQL, OpenCV, Docker |
 | POPIA Compliance SaaS *(private)* | Compliance workspace: TOTP two-factor login, RBAC, scored POPIA checklist, versioned documents, incident logging and PDF reports | Next.js, Supabase, TypeScript, Tailwind CSS, Playwright |
 | WebVulnScanner *(private)* | Modular web security scanner: 11 modules and 250+ vectors for XSS, SQLi, headers, TLS, CSRF and traversal, with JSON/TXT/HTML reports | Python, Requests, BeautifulSoup, Selenium |
@@ -44,6 +108,7 @@ Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
 - **Frontend:** React, TypeScript, Next.js, Vite, Tailwind CSS, Material UI, Flutter
 - **Backend:** Node.js, Express, NestJS, TypeScript, PostgreSQL, MongoDB, Redis, Prisma, Sequelize, Supabase
 - **Security:** JWT auth, TOTP MFA, AES-256-GCM encryption, mTLS, OIDC / SSO, hash-chained audit logs, rate limiting
+- **AI tooling:** llama.cpp, vLLM, Ollama, LM Studio, Xavani Agent, Hermes Agent
 - **Tooling:** Docker Compose, GitHub Actions, ESLint, Jest / Node test runner, Playwright, Linux
 
 ## How I work
@@ -59,4 +124,4 @@ Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
 - **GitHub:** [@georgem66](https://github.com/georgem66)
 - **Website:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
 
-Feel free to open an issue or reach out by email.
+Open an issue or send an email.
