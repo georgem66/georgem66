@@ -35,7 +35,7 @@
   const header = document.getElementById('site-header');
   const progressBar = document.getElementById('scroll-progress-bar');
   const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
-  const sectionIds = ['work', 'credit', 'education', 'stack', 'contact'];
+  const sectionIds = ['work', 'lab', 'credit', 'education', 'stack', 'contact'];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
@@ -127,7 +127,7 @@
   /* ── Pointer spotlight on the big cards ────────────────────── */
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (finePointer && !prefersReduced) {
-    document.querySelectorAll('.feature, .rapstar, .edu-card').forEach((card) => {
+    document.querySelectorAll('.feature, .setup-card, .rapstar, .edu-card').forEach((card) => {
       card.addEventListener('pointermove', (event) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
