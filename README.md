@@ -26,10 +26,10 @@ Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
 | Project | What it does | Stack |
 | --- | --- | --- |
 | [Sunset View Venue & Conference](https://sunset-view-rebuild.vercel.app) | Full rebuild of the Tzaneen venue site: seven pages, countdown, FAQ, photo grid and WhatsApp enquiries ([live](https://sunset-view-rebuild.vercel.app)) | Astro, TypeScript, CSS |
-| [EduManage — School Management SaaS](https://school-management-demo.vercel.app) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals; classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
+| [EduManage — School Management SaaS](https://github.com/georgem66/School-Management) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals; classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
 | Smart ID Verification API *(private)* | SA ID checksum and demographic validation, selfie-to-ID facial matching, JWT admin routes, Swagger docs and Docker | Python, FastAPI, PostgreSQL, OpenCV, Docker |
-| POPIA Compliance SaaS *(private)* | Compliance workspace: TOTP two-factor login, RBAC, scored POPIA checklist, versioned documents, incident logging and PDF reports | Next.js, Supabase, TypeScript, Tailwind CSS, Playwright |
-| WebVulnScanner *(private)* | Modular web security scanner: 11 modules and 250+ vectors for XSS, SQLi, headers, TLS, CSRF and traversal, with JSON/TXT/HTML reports | Python, Requests, BeautifulSoup, Selenium |
+| [POPIA Compliance SaaS](https://github.com/georgem66/popia-what-what) | Compliance workspace: TOTP two-factor login, RBAC, scored POPIA checklist, versioned documents, incident logging and PDF reports | Next.js, Supabase, TypeScript, Tailwind CSS, Playwright |
+| [WebVulnScanner](https://github.com/georgem66/webvulnscanner) | Modular web security scanner: 11 modules and 250+ vectors for XSS, SQLi, headers, TLS, CSRF and traversal, with JSON/TXT/HTML reports | Python, Requests, BeautifulSoup, Selenium |
 | Stokvel Surge *(private)* | Digital stokvel platform: savings circles, contributions, loans, payments and gamification, with a POPIA endpoint and pytest suite | React, FastAPI, PostgreSQL, MongoDB |
 | Penetrator *(private)* | Penetration-testing platform: API gateway, intelligence, scanner and reporting services behind a React console, with Docker Compose and CI | Python, FastAPI, React, PostgreSQL, Redis, Docker |
 | [Secure Web-Based Voting App](https://github.com/georgem66/Secure-Web-Based-Voting-App) | Encrypted ballots (AES-256-GCM), hash-chained audit ledger, TOTP two-factor login and an admin dashboard | Express, PostgreSQL, React, MUI, Docker |
@@ -37,6 +37,11 @@ Eduvos · 2024–2026 · NQF Level 7 (SAQA ID 120690)
 | [Network Incident Response Drill](https://github.com/georgem66/Network-Incident-Response-Drill) | Training platform where students work through incident scenarios step by step and compete on a leaderboard | Express, PostgreSQL, MongoDB, React, Socket.IO |
 | [IoT Deployment Management System](https://github.com/georgem66/IoT-Deployment-Management-System) | Registers devices, collects telemetry and manages security alerts across a fleet | NestJS, Prisma, PostgreSQL, Redis, React, Python |
 | [Habit Tracker](https://github.com/georgem66/Habit-Tracker) | Flutter habit app with streaks, points, quotes and a demo premium plan | Flutter, Dart, Firebase Auth, Firestore |
+| [Student+ — Student Job Platform](https://github.com/georgem66/Student-Job) | Student employment platform: browse and save jobs, job alerts, application tracking and employer registration | React 19, TypeScript, Vite, Tailwind CSS |
+| [IDVault — Digital Identity Wallet](https://github.com/georgem66/IDvault) | Secure wallet for student cards and identity documents: biometric login, AES-256 local storage, time-limited QR verification, NestJS API and admin dashboard | Flutter, Dart, NestJS, React, TypeScript |
+| [SA SME Tender Platform](https://github.com/georgem66/South-African-SMEs) | Tender and RFQ workspace for South African SMEs: discovery, deadlines, documents, team collaboration and win/loss analytics | Next.js, Supabase, TypeScript, Tailwind CSS |
+| [Empire of Sound — Music Label Manager](https://github.com/georgem66/Music-label-manager) | Flutter management game: sign artists, release music, run marketing and tours, manage finances and compete with rival labels | Flutter, Dart, Riverpod |
+| [Impossible Dash](https://github.com/georgem66/Impossible-dash) | Endless runner built with Flutter and the Flame engine: procedural obstacles, power-ups, particles and AdMob | Flutter, Dart, Flame |
 | [TUT Colour Fun Run 2026](https://github.com/georgem66/dreameamcfr) | Event website with countdown, blog, HLS podcast player and registration ([live](https://dreameamcfr.vercel.app)) | Next.js, React, TypeScript, Tailwind CSS |
 
 ## Tech I work with
