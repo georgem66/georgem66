@@ -1,6 +1,6 @@
 # Hi, I'm Andile Mushwana 👋
 
-I am a full-stack developer. My work covers security-focused web apps, IoT tools and mobile apps. Right now I test harness engineering, self-hosted LLM setups and inference engineering. I like projects that are small enough to understand end to end and complete enough to run.
+I am a full-stack developer with a BSc in Information Technology. My degree specialises in Security and Network Engineering. My work covers security-focused web apps, IoT tools and mobile apps. I also design and test enterprise networks in Cisco Packet Tracer. In the lab, I test harness engineering, self-hosted LLM setups and inference engineering. Projects work best when they are small enough to understand end to end and complete enough to run.
 
 **Portfolio:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
 
@@ -69,6 +69,33 @@ Long context is the expensive part. Both local llama.cpp servers cap at 65,536 t
 
 Long agent jobs fill the context window with history. Hermes compresses at 75 percent of the window, about 196,608 tokens on a 262,144-token model. The policy keeps the first 3 and last 30 messages and targets 20 percent of the window. If the summary fails, the turn aborts instead of dropping history. Micro-compaction stays off. On the Vast host, a dedicated server on port 18001 handles compression work.
 
+## Network security and enterprise networking
+
+My degree covers network security, enterprise networking and systems support. I completed the 12 modules below at NQF levels 5 and 6. The table lists the code and the work or outcomes for each module.
+
+| Module | Code | Work and skills |
+| --- | --- | --- |
+| Enterprise Network Management | ITENA2 | I designed a Johannesburg HQ network with 8 subnets from `10.20.0.0/22`. The plan uses VLSM, VLANs, SVIs and WPA3-Enterprise with 802.1X. I built the topology in Cisco Packet Tracer. |
+| Advanced Networking | ITNAA2 | Module outcomes cover VLANs, trunks, EtherChannel, Rapid PVST+, IPv4 and IPv6. They also cover static routes, OSPFv2, NAT, NTP, DHCP, DNS, SNMP, syslog, ACLs and WPA3. |
+| Computer Network Technologies | ITCTA1 | I designed a secure, scalable network for Cyber Solutions. The design uses firewalls, encryption and access control. I also recommended spine-leaf architecture and covered threat analysis, vulnerability assessment and security training. |
+| Computer Network and Security | ITCNA1 | I compared Windows, macOS, Linux and Chrome OS. The work covers NTFS and share permissions, password security, the CIA triad, wireless encryption and mobile device security. |
+| Cloud based Technologies | ITCFA1 | I wrote on cloud migration and compared AWS services. The work covers cost, load balancers, VPC design, IAM, EC2 and pricing. |
+| Database Systems | ITDSA2 | I built an Oracle SQL schema with tables, sequences, joins, subqueries and a stored procedure. I also built a MongoDB version with aggregation queries. |
+| Procedural Programming | ITPPA1 | I wrote a C++ cafeteria ordering program. It has a menu, order totals, a 10 percent discount rule and file output. |
+| Linux-based Operating System | ITLSA1 | I compared Ubuntu and Kali Linux for an IT services company. I also worked with GNOME desktop extensions and applets. |
+| Introduction to Programming | ITPLA1 | I wrote algorithms for array search, paint pricing, salary budgeting, payroll and a test-mark grading procedure. |
+| Introduction to Information Systems | ITISA1 | I proposed an automated invoicing system, reviewed South African e-commerce and studied the Airbnb DataPortal case. |
+| AI, Ethics and Privacy | ITAIA1 | I wrote on AI self-awareness, sapient AI, healthcare, weapons and the UN Sustainable Development Goals. |
+| Non-Technical Skills for IT Professionals | ITPFA1 | Module outcomes cover professionalism, ethics, etiquette, communication, active listening, teamwork and self-management. |
+
+The module outcomes give me a working set of network skills. VLSM address planning, VLANs and SVIs fall inside that scope. I can configure trunks, EtherChannel, OSPF and eBGP. NAT, DHCP, DNS, NTP, SNMP and syslog are also on the list. On the security side, I work with WPA3-Enterprise, 802.1X, ACLs, firewalls and encryption. The CIA triad frames how I assess security.
+
+### Packet Tracer
+
+For ITENA2, I built the Johannesburg HQ and WAN topology in Cisco Packet Tracer. My submission file is `ITENA2-44 - Packet tracer- Pretoria - EDUV4967072.pkt`. The HQ router has SVIs for VLANs 10, 20, 30, 40, 50, 60, 70 and 99. It also has 3 serial WAN links. eBGP peers span autonomous systems 65001 to 65004. I checked interface state, the routing table and BGP peers. Ping to 10.255.3.1 passed at 100 percent. Traceroute reached 172.16.0.10 in one hop.
+
+Packet Tracer gives me a safe place to test a design before I touch real hardware. I can trace a packet, read a routing table and prove that a VLAN or peer is up.
+
 ## Pinned work
 
 | Project | What it does | My part |
@@ -84,6 +111,8 @@ I was a UI/UX design contributor for RAPSTAR: Rapper Simulator by Zonya Games (2
 
 Bachelor of Science in Information Technology, specialisation in Security and Network Engineering.
 Eduvos, 2024 to 2026, NQF Level 7 (SAQA ID 120690).
+
+I completed the 12 modules above at NQF levels 5 and 6. They cover network security, enterprise networking, cloud, databases, programming, Linux and information systems.
 
 ## Featured projects
 
@@ -103,13 +132,16 @@ Eduvos, 2024 to 2026, NQF Level 7 (SAQA ID 120690).
 - **Frontend:** React, TypeScript, Next.js, Vite, Tailwind CSS, Material UI, Flutter
 - **Backend:** Node.js, Express, NestJS, TypeScript, PostgreSQL, MongoDB, Redis, Prisma, Sequelize, Supabase
 - **Security:** JWT auth, TOTP MFA, AES-256-GCM encryption, mTLS, OIDC / SSO, hash-chained audit logs, rate limiting
+- **Networking:** Cisco Packet Tracer, VLSM, VLANs, SVIs, OSPF, BGP, NAT, DHCP, DNS, WPA3-Enterprise, 802.1X
+- **Cloud & data:** AWS (VPC, IAM, EC2), Oracle SQL, MongoDB
 - **AI tooling:** llama.cpp, vLLM, Ollama, LM Studio, Xavani Agent, Hermes Agent
-- **Tooling:** Docker Compose, GitHub Actions, ESLint, Jest / Node test runner, Playwright, Linux
+- **Tooling:** Docker Compose, GitHub Actions, ESLint, Jest / Node test runner, Playwright, Linux (Ubuntu, Kali)
 
 ## How I work
 
 - Each project has a README that states what works and what does not.
 - Tests and CI run on every push.
+- Network designs get a Packet Tracer build before I claim they work.
 - Demo credentials and dev defaults are marked as local-only.
 - Evidence over claims: passing tests, acceptance sweeps and visible proof.
 
