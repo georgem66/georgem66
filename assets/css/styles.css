@@ -1934,12 +1934,12 @@ ul, ol {
   to { transform: rotate(360deg); }
 }
 
-/* ───────────── Modules & Packet Tracer ───────────── */
-.edu-modules {
+/* ───────────── Skills & Packet Tracer ───────────── */
+.edu-skills {
   margin-top: clamp(30px, 4.5vw, 54px);
 }
 
-.edu-modules-head {
+.edu-skills-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1948,27 +1948,27 @@ ul, ol {
   margin-bottom: 26px;
 }
 
-.edu-modules-head .col-title {
+.edu-skills-head .col-title {
   margin-bottom: 0;
   padding-bottom: 0;
   border-bottom: 0;
 }
 
-.edu-modules-head p {
+.edu-skills-head p {
   max-width: 50ch;
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.6;
 }
 
-.module-grid {
+.skill-grid {
   list-style: none;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
-.module-card {
+.skill-card {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1979,14 +1979,15 @@ ul, ol {
   transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
 }
 
-.module-card:hover {
+.skill-card:hover {
   border-color: var(--line-strong);
   background: linear-gradient(160deg, rgba(27, 35, 29, 0.86), rgba(12, 17, 13, 0.92));
   transform: translateY(-2px);
 }
 
-.module-code {
+.skill-source {
   align-self: flex-start;
+  margin-top: auto;
   padding: 4px 9px;
   border: 1px solid rgba(201, 247, 90, 0.3);
   border-radius: 7px;
@@ -1997,8 +1998,8 @@ ul, ol {
   color: var(--lime);
 }
 
-.module-card h4 {
-  margin-top: 16px;
+.skill-card h4 {
+  margin-top: 0;
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.32;
@@ -2006,8 +2007,8 @@ ul, ol {
   color: var(--ink);
 }
 
-.module-card p {
-  margin-top: 9px;
+.skill-card p {
+  margin: 9px 0 16px;
   font-size: 0.84rem;
   line-height: 1.66;
   color: var(--muted);
@@ -2305,7 +2306,7 @@ ul, ol {
     width: 200px;
   }
 
-  .module-grid {
+  .skill-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2540,15 +2541,15 @@ ul, ol {
     gap: 16px;
   }
 
-  .edu-modules-head {
+  .edu-skills-head {
     align-items: flex-start;
   }
 
-  .module-grid {
+  .skill-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .module-card {
+  .skill-card {
     padding: 20px 18px;
   }
 
