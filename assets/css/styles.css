@@ -1934,6 +1934,151 @@ ul, ol {
   to { transform: rotate(360deg); }
 }
 
+/* ───────────── Modules & Packet Tracer ───────────── */
+.edu-modules {
+  margin-top: clamp(30px, 4.5vw, 54px);
+}
+
+.edu-modules-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px 44px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.edu-modules-head .col-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.edu-modules-head p {
+  max-width: 50ch;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.module-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.module-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: linear-gradient(160deg, rgba(22, 28, 24, 0.72), rgba(10, 14, 11, 0.86));
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+}
+
+.module-card:hover {
+  border-color: var(--line-strong);
+  background: linear-gradient(160deg, rgba(27, 35, 29, 0.86), rgba(12, 17, 13, 0.92));
+  transform: translateY(-2px);
+}
+
+.module-code {
+  align-self: flex-start;
+  padding: 4px 9px;
+  border: 1px solid rgba(201, 247, 90, 0.3);
+  border-radius: 7px;
+  background: rgba(201, 247, 90, 0.06);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.module-card h4 {
+  margin-top: 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.module-card p {
+  margin-top: 9px;
+  font-size: 0.84rem;
+  line-height: 1.66;
+  color: var(--muted);
+}
+
+.packet-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  margin-top: 14px;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 120% at 0% 0%, rgba(201, 247, 90, 0.09), transparent 62%),
+    linear-gradient(150deg, rgba(22, 28, 24, 0.88), rgba(10, 14, 11, 0.94));
+}
+
+.packet-copy .kicker {
+  margin-bottom: 16px;
+}
+
+.packet-copy h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 2.7vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.packet-copy > p:last-child {
+  margin-top: 16px;
+  max-width: 60ch;
+  font-size: 0.92rem;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+
+.packet-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--line);
+}
+
+.packet-facts > div {
+  padding: 16px 18px;
+  background: rgba(11, 15, 12, 0.94);
+}
+
+.packet-facts dt {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.packet-facts dd {
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
 /* ───────────── Stack & principles ───────────── */
 .stack-grid {
   display: grid;
@@ -2160,6 +2305,15 @@ ul, ol {
     width: 200px;
   }
 
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .packet-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
   .stack-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 48px;
@@ -2384,6 +2538,27 @@ ul, ol {
   .edu-facts {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+
+  .edu-modules-head {
+    align-items: flex-start;
+  }
+
+  .module-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .module-card {
+    padding: 20px 18px;
+  }
+
+  .packet-card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .packet-facts {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .setup-card {
