@@ -1,154 +1,69 @@
-# Hi, I'm Andile Mushwana 👋
+# Hi, I'm Andile Mushwana
 
-I am a full-stack developer with a BSc in Information Technology. My degree specialises in Security and Network Engineering. My work covers security-focused web apps, IoT tools and mobile apps. I also design and test enterprise networks in Cisco Packet Tracer. In the lab, I test harness engineering, self-hosted LLM setups and inference engineering. Projects work best when they are small enough to understand end to end and complete enough to run.
+**BSc IT Graduate (Security & Network Engineering · 6 Distinctions) | Pretoria, Gauteng, South Africa**  
+Building deterministic security tooling, enterprise network topologies, SOC monitoring stacks, and full-stack software.
 
-**Portfolio:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-andilemushwana-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/andilemushwana)
+[![Portfolio](https://img.shields.io/badge/Portfolio-georgem66.github.io-14213D?style=flat&logo=githubpages)](https://georgem66.github.io/georgem66/)
+[![Email](https://img.shields.io/badge/Email-mushwanageorge66%40gmail.com-1E4E79?style=flat&logo=gmail)](mailto:mushwanageorge66@gmail.com)
 
-## Harness engineering
+---
 
-[Xavani Agent](https://github.com/enternovate/xavani-agent) is the agent harness I build at Enternovate. The gateway runs locally, sends no telemetry and lists 189 skills. Each turn, the harness decides what the model sees. The model receives a system prompt, tool schemas, context window, memory and skills. I test each part with a small benchmark. Every experiment starts from a repeatable baseline.
+### Qualification & Academic Highlights
+- **Bachelor of Science in Information Technology: Security and Network Engineering** — Eduvos, Pretoria *(Feb 2024 – Dec 2026 · NQF Level 7 · SAQA ID 120690 · 31/31 Modules Passed · 377 Credits · 66.0% Credit-Weighted Average)*
+- **6 Official Distinctions (`≥75%`):**
+  - `ITPPA1` Procedural Programming (C++) — **89%**
+  - `ITNSA2` Network Security — **85%**
+  - `ITPNA2` Python Network Programming — **80%**
+  - `ITTNA3` 4IR Technologies — **79%**
+  - `ITCNA1` Computer Network and Security — **78%**
+  - `ITAIA1` AI Ethics and Privacy — **76%**
+- **Industry Curriculum Alignments:** Cisco CCNA (`200-301`), CompTIA A+, CompTIA Network+, CompTIA CySA+, CompTIA PenTest+, and AWS Cloud Practitioner.
+- **Availability:** Immediately available for Graduate / Junior roles in **Cybersecurity / SOC / AppSec**, **Network Engineering**, **Systems & Cloud Support**, and **Software Engineering** (`Pretoria, Gauteng, South Africa` & Remote).
 
-I ported hashline from omp. It anchors each edit to a line number and a 4-character tag from the file snapshot. A stale tag fails the edit.
+---
 
-I wrote a 20-task benchmark that sends each task through the real edit tool. The tool runs 3 modes: hashline, patch and replace. With fake payloads, all 3 modes pass 20 of 20 tasks. The baseline tests the tool path, not model skill.
+### Pinned Repositories
 
-Tool schemas cost tokens on every turn. My baseline check on 2026-08-10 estimated 11,354 tokens for 25 tool schemas. The system prompt added 1,766 tokens. Startup took 1.40 seconds.
+| Project | Domain | What It Does & Verified Stack |
+|---|---|---|
+| **[karak](https://github.com/georgem66/karak)** | AI Security & AppSec | Always-idle, zero-trust AI security guard: 5-layer AI/MCP shield, untrusted-model assurance enclave, local AOF + optional AWS WAF defense, 7-stage verified auto-patcher with SHA-256 atomic rollback, and **67/67** closed-loop red-team evals — `Python 3.14`, `SQLite`, `httpx`, `mcp`, `ruff`, `ty`, `pytest`, `gitleaks` |
+| **[Cyberserious](https://github.com/MattLazarus007/Cyberserious)** *(Team Capstone · ITNPA3)* | SOC / POPIA Compliance | POPIA Section 22 breach-notification and case-management platform separating regulator and organisation portals with signed intake, hash-chained audit logs, **202** automated tests, and **12** E2E browser flows — `Node.js`, `TypeScript`, `Express`, `PostgreSQL`, `Wazuh SIEM`, `Keycloak (OIDC/TOTP)`, `mTLS`, `osquery`, `Docker` |
+| **[Network-Incident-Response-Drill](https://github.com/georgem66/Network-Incident-Response-Drill)** | Incident Response / Blue Team | Evidence-driven, server-graded IR drill range (SQL injection, phishing, SSH brute force, prompt injection) with an Evidence Locker, debrief, and live leaderboard — `JavaScript`, `React`, `Node.js`, `Express`, `PostgreSQL`, `MongoDB`, `Socket.IO`, `JWT`, `Docker` |
+| **[Threat-Intelligence-Visualizer](https://github.com/georgem66/Threat-Intelligence-Visualizer)** | Threat Intel / Full-Stack | Threat-intelligence analytics dashboard and geolocation mapping with search, filters, time-series charts, and CI — `TypeScript`, `React`, `Express`, `PostgreSQL`, `Sequelize`, `JWT`, `Chart.js`, `Leaflet` |
+| **[Secure-Web-Based-Voting-App](https://github.com/georgem66/Secure-Web-Based-Voting-App)** | Applied Cryptography / AppSec | End-to-end encrypted voting platform with AES-256-GCM encrypted ballots, SHA-256 hash-chained audit ledger, TOTP MFA, encrypted receipts, and admin dashboard — `JavaScript`, `React`, `Express`, `PostgreSQL`, `Material UI`, `Docker` |
+| **[OMERA](https://github.com/Vilakazi-Technologies/OMERA)** *(Collaborative · [live](https://vilatech-ai.vercel.app))* | Secure Web & APIs | South African AI business adviser with server-side model routing, AcroForm PDF parsing/export, security headers, rate/input validation, Next.js security upgrade, threat model, and incident runbook — `Next.js`, `TypeScript`, `Supabase`, `Clerk` |
 
-`scripts/tool_payload_report.py` shows the cost for each tool and toolset. Optional tools stay deferred. The model loads one with `tool_search`, `tool_describe` and `tool_call`.
+---
 
-Context loss needs a test that does not call a model. The compaction eval seeds 25 facts and calls the real `ContextCompressor.compress()` path. A faithful summarizer keeps 23 of 25 facts (92.0 percent). The degraded control keeps 5 facts. That falls below the 80 percent pass line.
+### Verified Practical Labs & Engineering Evidence
 
-For memory recall, I seed 20 facts into SQLite. The benchmark runs 42 queries. Exact and partial terms reach 20 of 20 facts. Unrelated terms return 0 hits. A faux provider also lets agent loop tests run without API keys.
+- **Enterprise Networking & Cisco Routing (`ITENA2`, `ITNAA2`):**
+  - Engineered a multi-site **4-AS eBGP** (`AS 65001–65004`) and **9-VLAN** (`10, 20, 30, 40, 50, 60, 70, 99, 999`) / **8-subnet VLSM** (`10.20.0.0/22`) collapsed-core campus topology with Layer 3 SVIs in **Cisco Packet Tracer**, WPA3-Enterprise / 802.1X, QoS (DSCP/LLQ), SD-WAN, and verified 100% ICMP & eBGP convergence.
+  - Applied **CCNA 200-301** switching and security controls in GNS3/Packet Tracer: EtherChannel (LACP), Rapid PVST+ STP, OSPFv2, IPv4/IPv6 static routing, FHRP (HSRP/VRRP), NAT, NTP, SNMP, Syslog, DHCP Snooping, Dynamic ARP Inspection (DAI), Port Security, TACACS+/RADIUS, Cisco DNA Center, REST/JSON, and Ansible.
+- **SOC, Risk Governance & Offensive Security (`ITRAA3`, `ITHTA3`, `ITNSA2`):**
+  - Architected a **Purdue / IEC 62443** IT/OT segmentation design for a critical water utility (13-asset register, ISO/IEC 27005 & ISO 31000 5×5 risk matrix, **NIST CSF 2.0**, **6 MITRE ATT&CK Enterprise/ICS SIEM correlation rules**, **NIST SP 800-61r3 PICERL + POPIA s22 / Cybercrimes / CIP Act** playbook, 3-2-1-1-0 immutable backups, and SPDX/CycloneDX SBOMs).
+  - Executed white-box penetration testing in an isolated VMware `VMnet2` (`192.168.20.0/24`) lab (Kali Linux, Windows 7, Metasploitable 2) using Nmap, Metasploit (`vsftpd_234_backdoor`), `msfvenom`, SMB/SSH/MySQL enumeration, and **Wireshark** TLSv1.3 analysis, plus **pfSense** firewalling and IPSec/L2TP/SSL-TLS VPN labs (`ITNSA2`, `85%`).
+- **Windows Server, Linux & AWS Cloud (`ITCOA2`, `ITLSA1`, `ITCFA1`):**
+  - Promoted a Windows Server 2019 Domain Controller (`technova.local`) with AD DS, DNS Forward/Reverse zones, DHCP scope/reservations, **`TechNova_Security_Policy`** GPO hardening, AD CS Enterprise Root CA (`Technova_User_Cert`), and RDP/NLA (`ITCOA2`).
+  - Deployed and hardened Ubuntu 22.04.4 LTS (`adduser`, `apt`, `hostnamectl`, default-deny **UFW** firewall) (`ITLSA1`); designed hybrid AWS migrations with **VPC**, **IAM**, **EC2**, **ALB vs NLB**, **Storage Gateway**, **Direct Connect**, **S3 Object Lock**, **RDS encryption**, and AWS Pricing Calculator TCO (`ITCFA1`).
+- **Software, Distributed Python, Databases & Architecture (`ITPNA2`, `ITDSA2`, `ITDMA3`, `ITOPA3`, `ITOOA3`, `ITSIA2`, `ITWNA2`, `ITMCA2`, `ITPPA1`):**
+  - **Python Network Programming (`ITPNA2`, `80%`):** Built the "Aero Airlines" HTTP/JSON REST server (`http.server`) with 4 Tkinter/PyQt5 (`QThread`) telemetry GUI clients, SMTP+STARTTLS/POP3_SSL/IMAP4_SSL safety alerting, multi-threaded TCP file transfer & UDP chat, concurrent DNS benchmarking, Cloudflare DoH, and DNSSEC.
+  - **Databases & Systems (`ITDSA2`, `ITOPA3`, `ITOOA3`, `ITPPA1`):** Normalized 3NF ERD, Oracle SQL/PL-SQL stored procedures & subqueries, and MongoDB `$lookup` pipelines (`ITDSA2`); OS syscall isolation, 4-core bounded thread pool with back-pressure, and global resource-ordering deadlock prevention (`ITOPA3`); full UML 2.5.1 modeling (`ITOOA3`); procedural C++ design (`ITPPA1`, `89%`).
+  - **Research, IoT & Edge (`ITDMA3`, `ITSIA2`, `ITWNA2`, `ITMCA2`):** Authored a 23-page Kitchenham SLR on *Attack Surface Expansion in Monolith-to-Microservices Migration* (Zero Trust NIST SP 800-207/mTLS, STRIDE, OWASP API Top 10, POPIA/Cybercrimes Act, `71%`); designed MQTT+TLS, CoAP, Modbus/OPC UA, ETSI EN 303 645 / NIST IR 8259A, and 5G/MEC architectures.
 
-Limits matter as much as speed. The repo guide in `AGENTS.md` sets pre-generation rules. CI adds an append-only manifest guard, a lockfile guard and an edit-format benchmark gate. A deterministic voice filter checks prose for chat wrappers, dashes, curly quotes and AI words. It repairs safe findings and leaves code spans and URLs alone. My Hermes `SOUL.md` sets ASD-STE100 rules for every reply and note.
+---
 
-| Experiment | What it measures | Baseline result |
-| --- | --- | --- |
-| Hashline edit benchmark | Edit pass rate through the real tool in 3 modes | 20 of 20 tasks pass in each mode with fake payloads |
-| Tool payload check | Schema tokens per tool and toolset | 11,354 tokens for 25 tools. 1,766 tokens for the system prompt |
-| Compaction eval | Seeded facts kept by the real compressor | Faithful 23 of 25 (92.0 percent). Degraded 5 of 25 (20.0 percent) |
-| Memory recall | Precision@k and recall@k on seeded SQLite facts | 20 of 20 exact hits. 20 of 20 partial hits. 0 unrelated hits |
+### Additional Shipped Projects & Game Credit
+- **UI/UX Design Contributor — [RAPSTAR – Rapper Simulator](https://rapstar-rapper-simulator.en.uptodown.com/android)** (Zonya Games, 2022): Listed in the in-game credits; **48.6k** Android downloads on Uptodown.
+- **[EduManage (School Management SaaS)](https://github.com/georgem66/School-Management)** ([live demo](https://school-management-demo.vercel.app)): Multi-tenant school platform (`Next.js`, `TypeScript`, `Supabase`, `Tailwind CSS`).
+- **[IoT Deployment Management System](https://github.com/georgem66/IoT-Deployment-Management-System)**: Device fleet security & telemetry (`NestJS`, `Prisma`, `PostgreSQL`, `Redis`, `React`, `Python`).
+- **[Sunset View Venue & Conference](https://sunset-view-rebuild.vercel.app)** (`Astro`, `TypeScript`, `CSS`) · **[Habit Tracker](https://github.com/georgem66/Habit-Tracker)** (`Flutter`, `Dart`, `Firebase`) · **[TUT Colour Fun Run 2026](https://github.com/georgem66/dreameamcfr)** ([live](https://dreameamcfr.vercel.app)) (`Next.js`, `React`, `TypeScript`).
 
-## My LLM setup
+---
 
-My Hermes config lists 19 providers and 2 custom providers. They cover local servers on my Mac, remote GPUs and hosted endpoints. A single switch moves a session to another provider. Auxiliary slots let me route compression and vision to a separate model. I keep dated backups of `~/.hermes/config.yaml` before each edit.
-
-| Where | Runner | Model | Context |
-| --- | --- | --- | --- |
-| Mac | llama.cpp on port 8080 | Bonsai-2-27B (PQ2_0 packing) | 65,536 |
-| Mac | llama.cpp on port 8085 | Huihui-Qwen3.8-27B abliterated (IQ3_XXS GGUF with MTP) | 65,536 |
-| Mac | LM Studio on port 1234 | Qwen3.5-9B | 262,144 |
-| Vast.ai, GPUs 0+1 | llama.cpp on port 18000 | Qwen3.8-27B UD-Q6_K_XL | 262,144 |
-| Vast.ai, GPUs 2+3 | llama.cpp on port 18001 | Qwen3.8-27B compression copy | 262,144 |
-| GB10 (test) | vLLM on port 18000 | Qwen3.8-27B BF16 | 262,144 |
-| Modal | Serverless endpoint | Kimi-K3 | not listed |
-| Hugging Face | Inference Endpoint | DeepSeek-V4-Flash | 393,216 |
-| Hugging Face | Inference Endpoint | Qwen3.8-27B | not listed |
-| Hugging Face | Inference Endpoint | Qwen3.8-Flash-Next | 262,144 |
-| Hetzner | Inference API | Qwen3.8-27B | not listed |
-
-Local endpoints use loopback addresses. A LaunchAgent starts Bonsai-2-27B on port 8080. Its context is 65,536 tokens. It runs llama.cpp with 1 slot and `mlock` to pin the weights in RAM. The config also lists the abliterated Qwen3.8-27B GGUF on port 8085. LM Studio adds a Qwen3.5-9B entry on port 1234 with a 262,144-token context.
-
-An autossh LaunchAgent forwards ports 18000 and 18001 to the Vast host. Keepalives help autossh restart the tunnel after a drop. Both Vast model ports stay off the public internet.
-
-## Inference engineering
-
-The Vast.ai host has 4 RTX 3090 cards. Each card holds 24 GB. Each NUMA node holds 2 cards without NVLink. I split the host into 2 independent llama.cpp servers instead of 1 wide server.
-
-GPUs 0 and 1 serve chat on port 18000. A second copy for compression runs on GPUs 2 and 3 at port 18001. Both servers hold 262,144 tokens of context. They load Qwen3.8-27B in the UD-Q6_K_XL quant. The main server also uses a Q8_0 KV cache and 1 parallel slot.
-
-Speed is not the only target. The main server shows a stable throughput of about 30 tokens per second. My goal is at least 50 tokens per second if achievable. Long agent jobs need reliability more than peak speed.
-
-On a GB10 machine, I tested vLLM with the full BF16 Qwen3.8-27B model. The first start failed with a CUDA out-of-memory error. After I stopped the old engine processes, 103.11 GiB of 121.63 GiB was free.
-
-A baseline run with MTP off took 132.54 seconds for 256 tokens. That is 1.93 tokens per second. With MTP and 1 speculative token, the same run took 35.91 seconds and reached 7.13 tokens per second. Throughput rose 3.7 times. The vLLM log showed mean acceptance lengths of 1.6 to 2.0. Its best prefix cache hit rate was 53.7 percent.
-
-Bonsai-2-27B shows the cost of long context on a local server. My Bonsai log shows one request that ended at 57,893 tokens of context. Prompt processing took about 2,050 seconds for 801 new tokens. Generation of 720 tokens took 792 seconds, an average of 0.91 tokens per second.
-
-Long context is the expensive part. Both local llama.cpp servers cap at 65,536 tokens. The 262,144-token work stays on the remote pair.
-
-Long agent jobs fill the context window with history. Hermes compresses at 75 percent of the window, about 196,608 tokens on a 262,144-token model. The policy keeps the first 3 and last 30 messages and targets 20 percent of the window. If the summary fails, the turn aborts instead of dropping history. Micro-compaction stays off. On the Vast host, a dedicated server on port 18001 handles compression work.
-
-## Skills
-
-My degree covers network security, enterprise networking and systems support. These are the skills I earned through Eduvos coursework, assignments and lab builds. The source column names the code behind each skill set.
-
-| Skill set | Skills | Source |
-| --- | --- | --- |
-| Routing and switching | VLSM subnetting, IPv4 and IPv6, VLANs, SVIs, trunks, EtherChannel LACP and Rapid PVST+. Static routes, OSPFv2 and eBGP. | ITENA2, ITNAA2 |
-| Network services | DHCP, DNS, NAT, NTP, SNMP, syslog, QoS, SSH, FTP and TFTP. | ITNAA2 |
-| Security controls | ACLs, port security, DHCP snooping and dynamic ARP inspection. AAA, WPA2 PSK, WPA3-Enterprise and 802.1X. | ITENA2, ITNAA2 |
-| Security architecture | Firewalls, encryption and access control. Spine-leaf, cloud and SDN for scalability. | ITCTA1 |
-| Threat analysis and awareness | Insider, DDoS, phishing and ransomware threats. Vulnerability scanning, penetration testing, RBAC, MFA, logging and security training. | ITCTA1 |
-| Operating systems and endpoints | Windows, macOS, Ubuntu, Kali Linux and Chrome OS. NTFS and share permissions, password security, wireless encryption and mobile device security. GNOME desktop extensions and applets. | ITCNA1, ITLSA1 |
-| Cloud | Cloud migration drivers, AWS VPC, IAM, EC2 and load balancers. Storage Gateway, Direct Connect, shared responsibility, encryption and pricing. | ITCFA1 |
-| Databases | Oracle SQL tables, sequences, joins, subqueries and stored procedures. MongoDB collections, queries and `$lookup` aggregation. | ITDSA2 |
-| Programming | C++ cafeteria ordering program with a menu, order totals, a 10 percent discount rule and file output. Pseudocode for array search, pricing, budgeting, payroll and grading. | ITPPA1, ITPLA1 |
-| Information systems | Automated invoicing system design, South African e-commerce analysis and the Airbnb DataPortal case. | ITISA1 |
-| AI, ethics and privacy | AI self-awareness, ethics frameworks, sapient AI, healthcare and weapons. The UN Sustainable Development Goals. | ITAIA1 |
-| Professional skills | Professionalism, ethics, etiquette, communication and active listening. Documentation, interviewing, teamwork and self-management. | ITPFA1 |
-
-These skills let me plan and subnet a network with VLSM. I can build VLANs and SVIs and read a routing table. I can configure trunks, EtherChannel, OSPF and eBGP. On the security side, I apply ACLs, firewalls, encryption, 802.1X and WPA3-Enterprise. The CIA triad frames how I assess security.
-
-### Packet Tracer
-
-For ITENA2, I built the Johannesburg HQ and WAN topology in Cisco Packet Tracer. My submission file is `ITENA2-44 - Packet tracer- Pretoria - EDUV4967072.pkt`. The HQ router has SVIs for VLANs 10, 20, 30, 40, 50, 60, 70 and 99. It also has 3 serial WAN links. eBGP peers span autonomous systems 65001 to 65004. I checked interface state, the routing table and BGP peers. Ping to 10.255.3.1 passed at 100 percent. Traceroute reached 172.16.0.10 in one hop.
-
-Packet Tracer gives me a safe place to test a design before I touch real hardware. I can trace a packet, read a routing table and prove that a VLAN or peer is up.
-
-## Pinned work
-
-| Project | What it does | My part |
-| --- | --- | --- |
-| [Cyberserious](https://github.com/MattLazarus007/Cyberserious) | POPIA Section 22 breach notification and case management: organisation and regulator apps, signed intake, hash-chained audit log, mTLS, Keycloak OIDC + TOTP, Wazuh and osquery. 202 tests and 12 end-to-end browser flows. | Security stack, code audit and the acceptance sweep. One of five maintainers (Group 1, Eduvos ITNPA3). |
-| [OMERA (VILATECH AI)](https://github.com/Vilakazi-Technologies/OMERA) ([live](https://vilatech-ai.vercel.app)) | South African business adviser chat plus form filling that produces a completed PDF. Next.js, Supabase, Clerk, Xavani. | Security headers and route, rate and input limits. Security policy, threat model and incident runbook. Next.js security upgrade. Xavani routing and privacy merges. |
-
-## Game credit
-
-I was a UI/UX design contributor for RAPSTAR: Rapper Simulator by Zonya Games (2022). The credits list my name. The game is listed on [Uptodown](https://rapstar-rapper-simulator.en.uptodown.com/android) for Android (48.6k downloads).
-
-## Education
-
-Bachelor of Science in Information Technology, specialisation in Security and Network Engineering.
-Eduvos, 2024 to 2026, NQF Level 7 (SAQA ID 120690).
-
-My coursework gave me skills in network security, enterprise networking, cloud, databases, programming, Linux and information systems. The [Skills](#skills) section lists the network and security skills in detail.
-
-## Featured projects
-
-| Project | What it does | Stack |
-| --- | --- | --- |
-| [Sunset View Venue & Conference](https://sunset-view-rebuild.vercel.app) | Full rebuild of the Tzaneen venue site: seven pages, countdown, FAQ, photo grid and WhatsApp enquiries ([live](https://sunset-view-rebuild.vercel.app)) | Astro, TypeScript, CSS |
-| [EduManage (School Management SaaS)](https://school-management-demo.vercel.app) | Multi-tenant school platform with super-admin, admin, teacher, student and parent portals. Classes, assignments, fees and reporting ([live demo](https://school-management-demo.vercel.app)) | Next.js, TypeScript, Supabase, Tailwind CSS |
-| [Secure Web-Based Voting App](https://github.com/georgem66/Secure-Web-Based-Voting-App) | Encrypted ballots (AES-256-GCM), hash-chained audit ledger, TOTP two-factor login and an admin dashboard | Express, PostgreSQL, React, MUI, Docker |
-| [Threat Intelligence Visualizer](https://github.com/georgem66/Threat-Intelligence-Visualizer) | Dashboard for exploring threat records: charts, Leaflet map, filters and time-series analytics | Express, TypeScript, PostgreSQL, React, Chart.js |
-| [Network Incident Response Drill](https://github.com/georgem66/Network-Incident-Response-Drill) | Training platform where students work through incident scenarios step by step and compete on a leaderboard | Express, PostgreSQL, MongoDB, React, Socket.IO |
-| [IoT Deployment Management System](https://github.com/georgem66/IoT-Deployment-Management-System) | Registers devices, collects telemetry and manages security alerts across a fleet | NestJS, Prisma, PostgreSQL, Redis, React, Python |
-| [Habit Tracker](https://github.com/georgem66/Habit-Tracker) | Flutter habit app with streaks, points, quotes and a demo premium plan | Flutter, Dart, Firebase Auth, Firestore |
-| [TUT Colour Fun Run 2026](https://github.com/georgem66/dreameamcfr) | Event website with countdown, blog, HLS podcast player and registration ([live](https://dreameamcfr.vercel.app)) | Next.js, React, TypeScript, Tailwind CSS |
-
-## Tech I work with
-
-- **Frontend:** React, TypeScript, Next.js, Vite, Tailwind CSS, Material UI, Flutter
-- **Backend:** Node.js, Express, NestJS, TypeScript, PostgreSQL, MongoDB, Redis, Prisma, Sequelize, Supabase
-- **Security:** JWT auth, TOTP MFA, AES-256-GCM encryption, mTLS, OIDC / SSO, hash-chained audit logs, rate limiting
-- **Networking:** Cisco Packet Tracer, VLSM, VLANs, SVIs, OSPF, BGP, NAT, DHCP, DNS, WPA3-Enterprise, 802.1X
-- **Cloud & data:** AWS (VPC, IAM, EC2), Oracle SQL, MongoDB
-- **AI tooling:** llama.cpp, vLLM, Ollama, LM Studio, Xavani Agent, Hermes Agent
-- **Tooling:** Docker Compose, GitHub Actions, ESLint, Jest / Node test runner, Playwright, Linux (Ubuntu, Kali)
-
-## How I work
-
-- Each project has a README that states what works and what does not.
-- Tests and CI run on every push.
-- Network designs get a Packet Tracer build before I claim they work.
-- Demo credentials and dev defaults are marked as local-only.
-- Evidence over claims: passing tests, acceptance sweeps and visible proof.
-
-## Contact
-
-- **Email:** [brotherandile22@gmail.com](mailto:brotherandile22@gmail.com)
-- **GitHub:** [@georgem66](https://github.com/georgem66)
-- **Website:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
-
-Open an issue or send an email.
+### Connect
+- **Email:** [mushwanageorge66@gmail.com](mailto:mushwanageorge66@gmail.com)
+- **LinkedIn:** [linkedin.com/in/andilemushwana](https://linkedin.com/in/andilemushwana)
+- **Portfolio:** [georgem66.github.io/georgem66](https://georgem66.github.io/georgem66/)
+- **Location:** Pretoria, Gauteng, South Africa
